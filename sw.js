@@ -1,0 +1,24 @@
+const cacheName = 'peter-kroyer-v17';
+const localFiles = ['./', './index.html', './manifest.webmanifest', './assets/peter.jpg', './assets/icon-192.png', './assets/icon-512.png'];
+
+self.addEventListener('install', event => {
+  event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(localFiles)));
+});
+
+self.addEventListener('activate', event => {
+  event.waitUntil(caches.keys().then(keys => Promise.all(keys
+    .filter(key => key.startsWith('peter-kroyer-') && key !== cacheName)
+    .map(key => caches.delete(key)))));
+});
+
+self.addEventListener('fetch', event => {
+  const request = event.request;
+  if (request.method !== 'GET' || !request.url.startsWith(self.registration.scope)) return;
+
+  if (request.mode === 'navigate') {
+    event.respondWith(fetch(request).catch(() => caches.open(cacheName).then(cache => cache.match('./index.html'))));
+    return;
+  }
+
+  event.respondWith(caches.open(cacheName).then(async cache => (await cache.match(request)) || fetch(request)));
+});
