@@ -1,4 +1,4 @@
-const cacheName = 'peter-kroyer-v17';
+const cacheName = 'peter-kroyer-v18';
 const localFiles = ['./', './index.html', './manifest.webmanifest', './assets/peter.jpg', './assets/icon-192.png', './assets/icon-512.png'];
 
 self.addEventListener('install', event => {
