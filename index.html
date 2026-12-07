@@ -161,14 +161,10 @@ tbody tr:last-child>*{border-bottom:0}
 
 .golf-campaign{background:#102e25;color:#faf5e8;padding:clamp(34px,6vw,80px) 0}
 .golf-campaign .wrap{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(22px,5vw,70px)}
-.course-word{position:relative;width:fit-content;font:900 clamp(74px,12vw,166px)/1 Arial,sans-serif;letter-spacing:-.07em;padding-right:.07em;color:#d4be89}
-@supports ((background-clip:text) or (-webkit-background-clip:text)){
-.course-word{background:center 53%/cover url('assets/greenfee.jpg');background-clip:text;-webkit-background-clip:text;color:transparent}
-}
-.course-word:after{content:'';position:absolute;left:63%;top:20%;width:.13em;height:.11em;background:#b33d39;clip-path:polygon(0 0,100% 30%,0 76%)}
+.course-word{display:block;width:min(100%,520px);height:auto}
 .golf-campaign h2{color:inherit;margin:0;font:normal clamp(30px,4vw,54px)/1.07 Georgia,serif}
 .golf-campaign p{margin:14px 0 20px}
-@media(max-width:700px){.golf-campaign .wrap{grid-template-columns:1fr}.course-word{font-size:clamp(74px,22vw,140px)}}
+@media(max-width:700px){.golf-campaign .wrap{grid-template-columns:1fr}}
 </style>
 </head>
 <body id="top">
@@ -183,7 +179,7 @@ tbody tr:last-child>*{border-bottom:0}
 <div class="actions"><a class="button light" href="https://protrainer.golfbox.dk/Player/Guide/Lesson/0ecaddf3-31fd-4e8e-a5a3-85b0584957cc?resource=9ba5cb58-5727-4a96-a6dd-092f7f56deea">Book en lektion ↗</a><a class="button outline" href="#fitting">Se fitting · 60 min.</a></div></div>
 <figure class="portrait"><img src="assets/peter.jpg" alt="Portræt af Peter Krøyer" width="500" height="500" fetchpriority="high"></figure>
 </div></section>
-<section class="golf-campaign" aria-labelledby="handicap"><div class="wrap"><div class="course-word" aria-hidden="true">GOLF</div><div><h2 id="handicap">Det er tid til at sænke dit handicap.</h2><p>Tag det slag med, der kostede dig point på sidste runde. Træn det sammen med Peter.</p><a class="button light" href="https://protrainer.golfbox.dk/Player/Guide/Lesson/0ecaddf3-31fd-4e8e-a5a3-85b0584957cc?resource=9ba5cb58-5727-4a96-a6dd-092f7f56deea">Book en lektion med Peter ↗</a></div></div></section>
+<section class="golf-campaign" aria-labelledby="handicap"><div class="wrap"><img class="course-word" src="assets/golf.png" width="909" height="239" alt="GOLF"><div><h2 id="handicap">Det er tid til at sænke dit handicap.</h2><p>Tag det slag med, der kostede dig point på sidste runde. Træn det sammen med Peter.</p><a class="button light" href="https://protrainer.golfbox.dk/Player/Guide/Lesson/0ecaddf3-31fd-4e8e-a5a3-85b0584957cc?resource=9ba5cb58-5727-4a96-a6dd-092f7f56deea">Book en lektion med Peter ↗</a></div></div></section>
 <div class="terrain-divider wrap" aria-hidden="true">
 <svg viewBox="0 0 1200 52" preserveAspectRatio="none" focusable="false">
 <path fill="#28543d" d="M0 39C207 -6 385 -4 591 24C784 50 973 48 1200 13C992 58 789 55 590 31C385 7 211 7 0 42Z"/>
