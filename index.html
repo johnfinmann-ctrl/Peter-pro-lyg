@@ -165,6 +165,10 @@ tbody tr:last-child>*{border-bottom:0}
 .golf-campaign h2{color:inherit;margin:0;font:normal clamp(30px,4vw,54px)/1.07 Georgia,serif}
 .golf-campaign p{margin:14px 0 20px}
 @media(max-width:700px){.golf-campaign .wrap{grid-template-columns:1fr}}
+.lesson-popup .gift-photo{display:block;width:100%;height:clamp(72px,16vh,145px);object-fit:cover;object-position:center 73%;border-radius:11px;margin-bottom:14px}
+.lesson-popup .gift-photo[hidden]{display:none}
+.lesson-popup:has(.gift-photo:not([hidden])) .dismiss{background:#19382e;color:#fff;border-radius:50%;right:8px;top:8px}
+.lesson-popup{max-height:calc(100dvh - 145px);overflow-y:auto}
 </style>
 </head>
 <body id="top">
@@ -291,10 +295,20 @@ window.addEventListener('appinstalled', () => {
   installRequest = null;
   installAction.hidden = true;
 });
-</script><aside class="lesson-popup" id="lesson-popup" aria-labelledby="popup-title" hidden><button type="button" class="dismiss" aria-label="Luk tilbud">×</button><h2 id="popup-title">En lektion med Peter</h2><p>40 minutters personlig træning · 600 kr.</p><a class="button light" href="https://protrainer.golfbox.dk/Player/Guide/Lesson/0ecaddf3-31fd-4e8e-a5a3-85b0584957cc?resource=9ba5cb58-5727-4a96-a6dd-092f7f56deea">Se ledige tider ↗</a></aside><script>
+</script><aside class="lesson-popup" id="lesson-popup" aria-labelledby="popup-title" hidden><button type="button" class="dismiss" aria-label="Luk tilbud">×</button><img class="gift-photo" src="assets/julegolf.jpg" alt="" hidden><h2 id="popup-title">En lektion med Peter</h2><p>40 minutters personlig træning · 600 kr.</p><a class="button light" href="https://protrainer.golfbox.dk/Player/Guide/Lesson/0ecaddf3-31fd-4e8e-a5a3-85b0584957cc?resource=9ba5cb58-5727-4a96-a6dd-092f7f56deea">Se ledige tider ↗</a></aside><script>
 (() => {
   const panel = document.getElementById('lesson-popup');
-  const key = 'peter-lesson-offer-seen';
+  const now = new Date();
+  const christmas = now >= new Date('2026-12-01T00:00:00+01:00') && now < new Date('2026-12-25T00:00:00+01:00');
+  if (christmas) {
+    panel.querySelector('.gift-photo').hidden = false;
+    panel.querySelector('h2').textContent = 'Giv bedre golf i julegave.';
+    panel.querySelector('p').textContent = 'Giv en golflektion med Peter under træet.';
+    const link = panel.querySelector('a');
+    link.href = '#gavekort';
+    link.textContent = 'Se gavekort →';
+  }
+  const key = christmas ? 'peter-julegave-2026' : 'peter-lesson-offer-seen';
   let seen = false;
   try { seen = sessionStorage.getItem(key) === '1'; } catch {}
   if (seen) return;
